@@ -1,0 +1,30 @@
+name: lane_change
+description: "Ego vehicle changes from right lane to left lane due to slow lead vehicle"
+
+ego:
+  start: [0.0, 0.0, 0.0]    # x, y, yaw
+  target_speed: 8.0          # m/s
+
+road:
+  lanes: 2
+  lane_width: 3.5            # m
+  length: 200.0              # m
+
+obstacles:
+  - id: lead_vehicle
+    type: car
+    position: [30.0, 0.0]
+    velocity: [4.0, 0.0]     # slow lead vehicle
+    dimensions: [4.5, 2.0]
+
+metrics:
+  - lateral_error
+  - heading_error
+  - planning_latency
+  - collision_check
+  - lane_departure_count
+
+pass_criteria:
+  max_lateral_error: 0.5    # m
+  no_collision: true
+  lane_change_complete_by: 80.0  # m along road
